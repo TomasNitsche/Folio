@@ -99,3 +99,9 @@ local.settings.json
 
 # Docker
 docker-compose.override.yml
+
+# Claude Code: personal settings (permissions) stay on each machine.
+.claude/settings.local.json
+# Claude Code: run artifacts of the develop-feature workflow (task, plan, reviews, test results) stay local.
+.claude/workflow/current/
+.claude/workflow/archive/

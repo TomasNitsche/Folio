@@ -59,7 +59,7 @@ Static HTML mockup: [FolioApp.html](FolioApp.html) (reference for the CSS in `sr
 
 Project knowledge is documented in two places so that different AI coding tools can use it:
 
-- **`CLAUDE.md`** (repo root) — auto-loaded by Claude Code. Condensed architecture/conventions plus Claude-Code-specific setup (`.claude/agents/`, `/feature-done`).
+- **`CLAUDE.md`** (repo root) — auto-loaded by Claude Code. Condensed architecture/conventions plus Claude-Code-specific setup (`.claude/agents/`, `.claude/skills/`, `/develop-feature` for autonomous plan → implement → test → review, `/feature-done`).
 - **`AI/Architect.md`** and **`AI/Skills/*.md`** — full specification and per-topic conventions, tool-agnostic.
 
 Both describe the same architecture and must be kept in sync.

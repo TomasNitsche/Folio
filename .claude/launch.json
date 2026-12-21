@@ -1,0 +1,19 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "folio-api",
+      "runtimeExecutable": "dotnet",
+      "runtimeArgs": ["run", "--project", "src/Folio.Api/Folio.Api.csproj", "--launch-profile", "https", "--", "--Persistence:Provider=InMemory"],
+      "url": "https://localhost:7280",
+      "port": 7280
+    },
+    {
+      "name": "folio-web",
+      "runtimeExecutable": "dotnet",
+      "runtimeArgs": ["run", "--project", "src/Folio.Web/Folio.Web.csproj", "--launch-profile", "https"],
+      "url": "https://localhost:7299",
+      "port": 7299
+    }
+  ]
+}
