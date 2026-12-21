@@ -82,6 +82,9 @@ A spinning 3D cube with the app name is shown while the app loads: static markup
 
 ## Claude Code project setup
 
+- `/develop-feature <task>` (`.claude/skills/develop-feature/`) — autonomous multi-agent workflow: `planner` → `reviewer` (plan) → `developer` → `tester` → `reviewer` (code), with at most 3 plan-review rounds and 3 repair cycles. The agents (`.claude/agents/planner|developer|tester|reviewer.md`) exchange everything through files in `.claude/workflow/current/` (git-ignored; earlier runs move to `.claude/workflow/archive/`). Needs a clean working tree, creates `feature/<slug>` when started on `main`, and never commits, pushes or runs SQL scripts — the changes stay uncommitted for you.
+- Project skills the agents preload: `folio-grilling` (decision checklist), `review-code` (review rules, severities, verdict), `write-test` (where/how tests go, how to run them), `feature-with-tests` (what a change drags along: InMemory + Sql pair, DI, stored procedures, audit, permissions, contract), `update-docs` (keeps `CLAUDE.md` and `AI/*.md` in sync).
+- `.claude/launch.json` — `folio-api` (in-memory provider, no SQL Server needed) and `folio-web` for checking UI changes in the browser preview.
 - `.claude/agents/` — `folio-code-reviewer`, `folio-test-writer` subagents.
-- `.claude/commands/feature-done.md` — `/feature-done` runs both in parallel after a feature is implemented.
+- `.claude/commands/feature-done.md` — `/feature-done` runs both in parallel after a feature you implemented yourself.
 - `AI/Prompts/` — ad-hoc prompt templates (code review, new feature) usable with any AI tool.
